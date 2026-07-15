@@ -25,6 +25,9 @@ import json
 import os
 import sys
 
+if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
+    sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
+
 from openai import OpenAI
 
 import tools
